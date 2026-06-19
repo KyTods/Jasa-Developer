@@ -370,6 +370,71 @@ section:nth-child(even) {
     font-size: 15px;
 }
 
+/* Pricing Section */
+.pricing-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.pricing-box {
+    background: linear-gradient(135deg, rgba(22, 27, 34, 0.9), rgba(30, 40, 50, 0.9));
+    padding: 40px;
+    border-radius: 20px;
+    transition: all 0.4s ease;
+    position: relative;
+    border: 2px solid rgba(0, 212, 255, 0.2);
+    animation: fadeInUp 0.6s ease-out backwards;
+    overflow: hidden;
+}
+
+.pricing-box:nth-child(1) { animation-delay: 0.1s; }
+.pricing-box:nth-child(2) { animation-delay: 0.2s; }
+
+.pricing-box:hover {
+    transform: translateY(-10px) scale(1.05);
+    border-color: rgba(0, 212, 255, 0.8);
+    box-shadow: 0 20px 50px rgba(0, 212, 255, 0.3);
+}
+
+.pricing-box h3 {
+    color: #00d4ff;
+    margin-bottom: 25px;
+    font-size: 28px;
+    font-weight: 800;
+    text-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+}
+
+.pricing-item {
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(0, 212, 255, 0.1);
+    color: #b0b8c1;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.pricing-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.pricing-item strong {
+    color: #00d4ff;
+    font-weight: 700;
+}
+
+.pricing-note {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 2px solid rgba(0, 212, 255, 0.2);
+    color: #8b949e;
+    font-size: 14px;
+    font-style: italic;
+}
+
 /* Counter Section */
 .counter {
     text-align: center;
@@ -378,6 +443,88 @@ section:nth-child(even) {
     font-weight: 800;
     animation: fadeInScale 0.8s ease-out;
     text-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+}
+
+/* FAQ Section */
+.faq-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.faq-item {
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, rgba(22, 27, 34, 0.8), rgba(30, 40, 50, 0.8));
+    border: 1px solid rgba(0, 212, 255, 0.2);
+    border-radius: 15px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    animation: fadeInUp 0.6s ease-out backwards;
+}
+
+.faq-item:nth-child(1) { animation-delay: 0.1s; }
+.faq-item:nth-child(2) { animation-delay: 0.2s; }
+.faq-item:nth-child(3) { animation-delay: 0.3s; }
+.faq-item:nth-child(4) { animation-delay: 0.4s; }
+.faq-item:nth-child(5) { animation-delay: 0.5s; }
+
+.faq-item:hover {
+    border-color: rgba(0, 212, 255, 0.6);
+    box-shadow: 0 10px 30px rgba(0, 212, 255, 0.2);
+}
+
+.faq-question {
+    padding: 25px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(135deg, rgba(22, 27, 34, 0.9), rgba(30, 40, 50, 0.8));
+    transition: all 0.3s ease;
+    user-select: none;
+}
+
+.faq-question:hover {
+    background: linear-gradient(135deg, rgba(30, 40, 50, 0.9), rgba(40, 50, 60, 0.8));
+}
+
+.faq-question h4 {
+    color: #00d4ff;
+    font-size: 17px;
+    margin: 0;
+    font-weight: 600;
+    flex: 1;
+    text-align: left;
+}
+
+.faq-toggle {
+    font-size: 22px;
+    color: #00d4ff;
+    transition: transform 0.3s ease;
+    margin-left: 20px;
+    flex-shrink: 0;
+}
+
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    padding: 0 25px;
+}
+
+.faq-answer.active {
+    max-height: 400px;
+    padding: 25px;
+}
+
+.faq-answer p {
+    color: #b0b8c1;
+    line-height: 1.8;
+    font-size: 15px;
+    margin: 0;
+}
+
+.faq-toggle.active {
+    transform: rotate(180deg);
 }
 
 /* Contact Section */
@@ -519,6 +666,94 @@ footer {
         <div class="project reveal">
             <h3>👮 Faction System</h3>
             <p>Sistem faction profesional dengan Police, EMS, Government, dan Mafia dengan fitur lengkap dan realistis.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Section Harga -->
+<section class="reveal">
+    <h2 class="title">💰 Harga Pelayanan</h2>
+    <div class="pricing-container">
+        <!-- Pricing Box 1: Services -->
+        <div class="pricing-box reveal">
+            <h3>📋 Layanan Umum</h3>
+            <div class="pricing-item"><strong>🐛 Perbaikan Bug</strong><br>mulai dari Rp20.000</div>
+            <div class="pricing-item"><strong>✏️ Pembuatan Textdraw</strong><br>mulai dari Rp25.000</div>
+            <div class="pricing-item"><strong>🗺️ Pembuatan Mapping</strong><br>mulai dari Rp20.000</div>
+            <div class="pricing-item"><strong>➕ Penambahan System</strong><br>mulai dari Rp30.000</div>
+            <div class="pricing-item"><strong>🔄 Perubahan System</strong><br>mulai dari Rp25.000</div>
+            <div class="pricing-note">💡 Harga bisa berbeda sesuai tingkat kesulitan</div>
+        </div>
+        
+        <!-- Pricing Box 2: Contract -->
+        <div class="pricing-box reveal">
+            <h3>🎯 Kontrak Paket</h3>
+            <div class="pricing-item" style="border-bottom: 2px solid rgba(0, 212, 255, 0.3); padding-bottom: 25px; margin-bottom: 25px;">
+                <strong style="font-size: 24px; color: #00ffff;">Kontrak JasDev</strong><br>
+                <span style="font-size: 18px; color: #00d4ff; font-weight: 600;">Rp75.000 / minggu</span>
+            </div>
+            <div style="color: #b0b8c1; line-height: 1.8; font-size: 15px;">
+                <p style="margin-bottom: 15px;">✅ Akses prioritas support 24/7</p>
+                <p style="margin-bottom: 15px;">✅ Update system dan perbaikan unlimited</p>
+                <p style="margin-bottom: 15px;">✅ Konsultasi teknis gratis</p>
+                <p style="margin-bottom: 0;">✅ Garansi server stabil</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section FAQ -->
+<section class="reveal">
+    <h2 class="title">❓ Pertanyaan Sering Diajukan</h2>
+    <div class="faq-container">
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+                <h4>Berapa lama pengerjaan?</h4>
+                <span class="faq-toggle">▼</span>
+            </div>
+            <div class="faq-answer">
+                <p>Waktu pengerjaan bergantung pada tingkat kesulitan dan jumlah fitur yang dikerjakan. Bug fixing sederhana biasanya selesai dalam beberapa jam hingga 1 hari, sedangkan pembuatan sistem kompleks atau gamemode dapat memerlukan waktu beberapa hari hingga beberapa minggu.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+                <h4>Apakah bisa menggunakan MySQL?</h4>
+                <span class="faq-toggle">▼</span>
+            </div>
+            <div class="faq-answer">
+                <p>Bisa. MySQL merupakan database yang umum digunakan pada server SA:MP untuk menyimpan data player, kendaraan, bisnis, faction, dan sistem lainnya.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+                <h4>Apakah menerima pembuatan gamemode dari nol?</h4>
+                <span class="faq-toggle">▼</span>
+            </div>
+            <div class="faq-answer">
+                <p>Bisa. Namun, pembuatan gamemode dari nol membutuhkan waktu dan perencanaan yang lebih matang, sehingga biaya pengerjaan umumnya lebih tinggi dibanding pengembangan gamemode yang sudah ada.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+                <h4>Bagaimana sistem pembayaran?</h4>
+                <span class="faq-toggle">▼</span>
+            </div>
+            <div class="faq-answer">
+                <p>Pembayaran dapat dilakukan di awal atau menggunakan sistem DP sesuai kesepakatan. Untuk project berskala besar, tersedia opsi kontrak mingguan.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+                <h4>Bagaimana cara melakukan pemesanan?</h4>
+                <span class="faq-toggle">▼</span>
+            </div>
+            <div class="faq-answer">
+                <p>Hubungi akun Discord yang tertera di bawah, lalu jelaskan kebutuhan, fitur yang diinginkan, dan estimasi budget yang tersedia.</p>
+            </div>
         </div>
     </div>
 </section>
@@ -666,6 +901,24 @@ document.addEventListener('mousemove', (e) => {
     
     setTimeout(() => cursor.remove(), 1000);
 });
+
+// ==================== FAQ Toggle Function ====================
+function toggleFAQ(element) {
+    const answer = element.nextElementSibling;
+    const toggle = element.querySelector('.faq-toggle');
+    
+    // Tutup semua FAQ yang lain
+    document.querySelectorAll('.faq-answer.active').forEach(item => {
+        if (item !== answer) {
+            item.classList.remove('active');
+            item.previousElementSibling.querySelector('.faq-toggle').classList.remove('active');
+        }
+    });
+    
+    // Toggle FAQ yang diklik
+    answer.classList.toggle('active');
+    toggle.classList.toggle('active');
+}
 
 // ==================== Initialize ====================
 window.addEventListener('load', () => {
