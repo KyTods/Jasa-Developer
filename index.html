@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rizky Developer SA:MP</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#0d1117;
+    color:white;
+}
+
+header{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    background:linear-gradient(135deg,#0d1117,#161b22);
+}
+
+header h1{
+    font-size:60px;
+    color:#58a6ff;
+}
+
+header p{
+    margin-top:15px;
+    font-size:20px;
+    color:#c9d1d9;
+}
+
+.btn{
+    margin-top:25px;
+    padding:15px 30px;
+    background:#238636;
+    color:white;
+    text-decoration:none;
+    border-radius:10px;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:scale(1.05);
+}
+
+section{
+    padding:80px 10%;
+}
+
+.title{
+    text-align:center;
+    margin-bottom:50px;
+    color:#58a6ff;
+    font-size:40px;
+}
+
+.services{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:#161b22;
+    padding:25px;
+    border-radius:15px;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.card h3{
+    color:#58a6ff;
+    margin-bottom:15px;
+}
+
+.portfolio{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:20px;
+}
+
+.project{
+    background:#161b22;
+    padding:25px;
+    border-radius:15px;
+}
+
+.counter{
+    text-align:center;
+    font-size:50px;
+    color:#58a6ff;
+}
+
+footer{
+    text-align:center;
+    padding:30px;
+    background:#161b22;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>RIZKY DEV</h1>
+    <p>Professional SA:MP Developer</p>
+
+    <a href="#contact" class="btn">
+        Hubungi Saya
+    </a>
+</header>
+
+<section>
+    <h2 class="title">Layanan</h2>
+
+    <div class="services">
+
+        <div class="card">
+            <h3>Gamemode Development</h3>
+            <p>Pembuatan GM dari nol sesuai kebutuhan server.</p>
+        </div>
+
+        <div class="card">
+            <h3>Bug Fixing</h3>
+            <p>Perbaikan bug, crash, exploit, dan optimasi server.</p>
+        </div>
+
+        <div class="card">
+            <h3>Mapping & System</h3>
+            <p>Custom system, faction, job, inventory, dll.</p>
+        </div>
+
+        <div class="card">
+            <h3>MySQL Integration</h3>
+            <p>Integrasi database modern dan efisien.</p>
+        </div>
+
+    </div>
+</section>
+
+<section>
+    <h2 class="title">Project Selesai</h2>
+
+    <div class="counter" id="projectCounter">
+        0
+    </div>
+
+</section>
+
+<section>
+
+    <h2 class="title">Portfolio</h2>
+
+    <div class="portfolio">
+
+        <div class="project">
+            <h3>Roleplay Server</h3>
+            <p>Custom inventory, banking, business, vehicle system.</p>
+        </div>
+
+        <div class="project">
+            <h3>Freeroam Server</h3>
+            <p>Advanced event system dan ranking.</p>
+        </div>
+
+        <div class="project">
+            <h3>Faction System</h3>
+            <p>Police, EMS, Government, Mafia system.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="contact">
+
+    <h2 class="title">Kontak</h2>
+
+    <center>
+
+        <p>Discord : rizkydev</p>
+        <br>
+
+        <p>WhatsApp : 08xxxxxxxxxx</p>
+        <br>
+
+        <p>Email : rizky@example.com</p>
+
+    </center>
+
+</section>
+
+<footer>
+    © 2026 Rizky Developer SA:MP
+</footer>
+
+<script>
+
+let counter = document.getElementById("projectCounter");
+let value = 0;
+
+let interval = setInterval(() => {
+
+    value++;
+
+    counter.innerHTML = value;
+
+    if(value >= 150)
+    {
+        clearInterval(interval);
+    }
+
+},20);
+
+document.querySelectorAll('.card').forEach(card => {
+
+    card.addEventListener('mouseenter',() => {
+
+        card.style.boxShadow =
+        '0 0 25px #58a6ff';
+
+    });
+
+    card.addEventListener('mouseleave',() => {
+
+        card.style.boxShadow =
+        'none';
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
