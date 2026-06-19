@@ -3,244 +3,683 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rizky Developer SA:MP</title>
+<title>KyTod Developer SA:MP - Professional Developer</title>
 
 <style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Segoe UI',sans-serif;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
 }
 
-body{
-    background:#0d1117;
-    color:white;
+body {
+    background: #0a0e27;
+    color: white;
+    overflow-x: hidden;
 }
 
-header{
-    min-height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    flex-direction:column;
-    text-align:center;
-    background:linear-gradient(135deg,#0d1117,#161b22);
+/* Animasi Bintang/Particle Background */
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
 }
 
-header h1{
-    font-size:60px;
-    color:#58a6ff;
+@keyframes twinkle {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
 }
 
-header p{
-    margin-top:15px;
-    font-size:20px;
-    color:#c9d1d9;
+@keyframes glow {
+    0%, 100% { box-shadow: 0 0 10px rgba(88, 166, 255, 0.3); }
+    50% { box-shadow: 0 0 20px rgba(88, 166, 255, 0.6); }
 }
 
-.btn{
-    margin-top:25px;
-    padding:15px 30px;
-    background:#238636;
-    color:white;
-    text-decoration:none;
-    border-radius:10px;
-    transition:.3s;
+/* Background dengan efek parallax */
+.background-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #0d1a2a 100%);
+    z-index: -2;
 }
 
-.btn:hover{
-    transform:scale(1.05);
+.stars {
+    position: absolute;
+    width: 100%;
+    height: 100%;
 }
 
-section{
-    padding:80px 10%;
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 3s infinite;
 }
 
-.title{
-    text-align:center;
-    margin-bottom:50px;
-    color:#58a6ff;
-    font-size:40px;
+.floatingElement {
+    position: absolute;
+    border: 1px solid rgba(88, 166, 255, 0.3);
+    border-radius: 50%;
+    animation: float 6s ease-in-out infinite;
 }
 
-.services{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-    gap:25px;
+/* Header dengan Hero Section */
+header {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    background: linear-gradient(135deg, rgba(10, 14, 39, 0.8), rgba(26, 31, 58, 0.8));
+    position: relative;
+    overflow: hidden;
 }
 
-.card{
-    background:#161b22;
-    padding:25px;
-    border-radius:15px;
-    transition:.3s;
+header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(ellipse at center, rgba(88, 166, 255, 0.1) 0%, transparent 70%);
+    animation: glow 4s ease-in-out infinite;
 }
 
-.card:hover{
-    transform:translateY(-10px);
+header h1 {
+    font-size: 80px;
+    color: #00d4ff;
+    text-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+    margin-bottom: 20px;
+    animation: slideInDown 0.8s ease-out;
+    position: relative;
+    z-index: 1;
+    font-weight: 800;
+    letter-spacing: 2px;
 }
 
-.card h3{
-    color:#58a6ff;
-    margin-bottom:15px;
+header p {
+    margin-top: 15px;
+    font-size: 24px;
+    color: #c9d1d9;
+    animation: slideInUp 0.8s ease-out 0.2s both;
+    position: relative;
+    z-index: 1;
 }
 
-.portfolio{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
-    gap:20px;
+@keyframes slideInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
-.project{
-    background:#161b22;
-    padding:25px;
-    border-radius:15px;
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
-.counter{
-    text-align:center;
-    font-size:50px;
-    color:#58a6ff;
+/* Tombol dengan efek hover lebih menarik */
+.btn {
+    margin-top: 30px;
+    padding: 18px 45px;
+    background: linear-gradient(135deg, #00d4ff, #0099cc);
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    z-index: 1;
+    font-weight: 600;
+    font-size: 16px;
+    border: 2px solid transparent;
+    animation: slideInUp 0.8s ease-out 0.4s both;
+    box-shadow: 0 5px 20px rgba(0, 212, 255, 0.3);
 }
 
-footer{
-    text-align:center;
-    padding:30px;
-    background:#161b22;
+.btn:hover {
+    transform: translateY(-5px) scale(1.08);
+    box-shadow: 0 15px 40px rgba(0, 212, 255, 0.6);
+    background: linear-gradient(135deg, #00ffff, #00ccff);
+}
+
+.btn:active {
+    transform: translateY(-2px);
+}
+
+/* Button Discord dengan warna berbeda */
+.btn-discord {
+    margin: 30px 10px 0 10px;
+    padding: 18px 45px;
+    background: linear-gradient(135deg, #7c3aed, #5b21b6);
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    z-index: 1;
+    font-weight: 600;
+    font-size: 16px;
+    border: 2px solid transparent;
+    animation: slideInUp 0.8s ease-out 0.5s both;
+    box-shadow: 0 5px 20px rgba(124, 58, 237, 0.3);
+    display: inline-block;
+}
+
+.btn-discord:hover {
+    transform: translateY(-5px) scale(1.08);
+    box-shadow: 0 15px 40px rgba(124, 58, 237, 0.6);
+    background: linear-gradient(135deg, #a78bfa, #7c3aed);
+}
+
+.btn-discord:active {
+    transform: translateY(-2px);
+}
+
+/* Sections */
+section {
+    padding: 120px 10%;
+    position: relative;
+    z-index: 1;
+}
+
+section:nth-child(even) {
+    background: linear-gradient(180deg, rgba(26, 31, 58, 0.5), rgba(10, 14, 39, 0.5));
+}
+
+.title {
+    text-align: center;
+    margin-bottom: 80px;
+    color: #00d4ff;
+    font-size: 50px;
+    font-weight: 800;
+    animation: fadeInScale 0.8s ease-out;
+    text-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+    position: relative;
+}
+
+.title::after {
+    content: '';
+    display: block;
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, #00d4ff, transparent);
+    margin: 20px auto 0;
+    animation: expandWidth 0.8s ease-out 0.2s both;
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes expandWidth {
+    from {
+        width: 0;
+    }
+    to {
+        width: 100px;
+    }
+}
+
+/* Services Grid */
+.services {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 35px;
+}
+
+/* Card Styles dengan hover effect yang lebih interaktif */
+.card {
+    background: linear-gradient(135deg, rgba(22, 27, 34, 0.8), rgba(30, 40, 50, 0.8));
+    padding: 35px;
+    border-radius: 20px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    border: 1px solid rgba(88, 166, 255, 0.2);
+    animation: fadeInUp 0.6s ease-out backwards;
+    overflow: hidden;
+}
+
+.card:nth-child(1) { animation-delay: 0.1s; }
+.card:nth-child(2) { animation-delay: 0.2s; }
+.card:nth-child(3) { animation-delay: 0.3s; }
+.card:nth-child(4) { animation-delay: 0.4s; }
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.1), transparent);
+    transition: left 0.5s ease-out;
+}
+
+.card:hover::before {
+    left: 100%;
+}
+
+.card:hover {
+    transform: translateY(-15px) scale(1.05);
+    border-color: rgba(0, 212, 255, 0.6);
+    box-shadow: 0 20px 50px rgba(0, 212, 255, 0.3);
+}
+
+.card h3 {
+    color: #00d4ff;
+    margin-bottom: 15px;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.card p {
+    color: #b0b8c1;
+    line-height: 1.6;
+    font-size: 15px;
+}
+
+/* Portfolio Grid */
+.portfolio {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+.project {
+    background: linear-gradient(135deg, rgba(22, 27, 34, 0.9), rgba(30, 40, 50, 0.9));
+    padding: 40px;
+    border-radius: 20px;
+    transition: all 0.4s ease;
+    position: relative;
+    border: 2px solid rgba(88, 166, 255, 0.2);
+    animation: fadeInUp 0.6s ease-out backwards;
+    overflow: hidden;
+}
+
+.project:nth-child(1) { animation-delay: 0.1s; }
+.project:nth-child(2) { animation-delay: 0.2s; }
+.project:nth-child(3) { animation-delay: 0.3s; }
+
+.project::after {
+    content: '';
+    position: absolute;
+    bottom: -50%;
+    right: -50%;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(0, 212, 255, 0.2), transparent);
+    transition: all 0.6s ease;
+}
+
+.project:hover::after {
+    bottom: -10%;
+    right: -10%;
+}
+
+.project:hover {
+    transform: translateY(-10px);
+    border-color: rgba(0, 212, 255, 0.8);
+    box-shadow: 0 15px 40px rgba(0, 212, 255, 0.2);
+}
+
+.project h3 {
+    color: #00d4ff;
+    margin-bottom: 15px;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.project p {
+    color: #b0b8c1;
+    line-height: 1.6;
+    font-size: 15px;
+}
+
+/* Counter Section */
+.counter {
+    text-align: center;
+    font-size: 80px;
+    color: #00d4ff;
+    font-weight: 800;
+    animation: fadeInScale 0.8s ease-out;
+    text-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+}
+
+/* Contact Section */
+#contact {
+    text-align: center;
+}
+
+#contact p {
+    font-size: 18px;
+    margin: 20px 0;
+    color: #c9d1d9;
+    transition: all 0.3s ease;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+#contact p:hover {
+    color: #00d4ff;
+    background: rgba(0, 212, 255, 0.1);
+    transform: scale(1.05);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 30px;
+    background: linear-gradient(180deg, rgba(22, 27, 34, 0.9), rgba(10, 14, 39, 0.9));
+    border-top: 2px solid rgba(0, 212, 255, 0.2);
+    font-size: 14px;
+    color: #8b949e;
+}
+
+/* Scroll reveal animation */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 50px;
+    }
+    
+    header p {
+        font-size: 18px;
+    }
+    
+    .title {
+        font-size: 35px;
+    }
+    
+    section {
+        padding: 80px 5%;
+    }
+}
+
+@keyframes fadeOut {
+    to {
+        opacity: 0;
+        transform: scale(2);
+    }
 }
 </style>
 </head>
 <body>
 
-<header>
-    <h1>RIZKY DEV</h1>
-    <p>Professional SA:MP Developer</p>
+<!-- Background dengan Parallax & Animasi Bintang -->
+<div class="background-container">
+    <div class="stars" id="starsContainer"></div>
+    <div class="floatingElement" style="width: 100px; height: 100px; top: 10%; left: 10%;"></div>
+    <div class="floatingElement" style="width: 150px; height: 150px; top: 50%; right: 5%; animation-delay: 1s;"></div>
+    <div class="floatingElement" style="width: 80px; height: 80px; bottom: 10%; left: 20%; animation-delay: 2s;"></div>
+</div>
 
-    <a href="#contact" class="btn">
-        Hubungi Saya
-    </a>
+<!-- Header/Hero Section -->
+<header>
+    <h1>JASA DEVELOPER SA:MP</h1>
+    <p>Professional Developer untuk SA:MP Server Anda</p>
+    <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+        <a href="#contact" class="btn">Hubungi Saya Sekarang</a>
+        <a href="https://discord.gg/TchCqEZYZ" target="_blank" class="btn-discord">📱 Discord Komunitas</a>
+    </div>
 </header>
 
-<section>
-    <h2 class="title">Layanan</h2>
-
+<!-- Section Layanan -->
+<section class="reveal">
+    <h2 class="title">Layanan Unggulan</h2>
     <div class="services">
-
-        <div class="card">
-            <h3>Gamemode Development</h3>
-            <p>Pembuatan GM dari nol sesuai kebutuhan server.</p>
+        <div class="card reveal">
+            <h3>🎮 Gamemode Development</h3>
+            <p>Pembuatan gamemode custom dari nol sesuai dengan kebutuhan dan konsep server Anda.</p>
         </div>
 
-        <div class="card">
-            <h3>Bug Fixing</h3>
-            <p>Perbaikan bug, crash, exploit, dan optimasi server.</p>
+        <div class="card reveal">
+            <h3>🐛 Bug Fixing & Optimization</h3>
+            <p>Perbaikan bug, crash, exploit, dan optimasi performa server untuk hasil maksimal.</p>
         </div>
 
-        <div class="card">
-            <h3>Mapping & System</h3>
-            <p>Custom system, faction, job, inventory, dll.</p>
+        <div class="card reveal">
+            <h3>🗺️ Mapping & System</h3>
+            <p>Custom system, faction, job, inventory, dan berbagai sistem canggih lainnya.</p>
         </div>
 
-        <div class="card">
-            <h3>MySQL Integration</h3>
-            <p>Integrasi database modern dan efisien.</p>
+        <div class="card reveal">
+            <h3>💾 MySQL Integration</h3>
+            <p>Integrasi database modern dan efisien dengan struktur data yang optimal.</p>
         </div>
-
     </div>
 </section>
 
-<section>
+<!-- Section Project Counter -->
+<section class="reveal">
     <h2 class="title">Project Selesai</h2>
-
-    <div class="counter" id="projectCounter">
-        0
-    </div>
-
+    <div class="counter reveal" id="projectCounter">0</div>
+    <p style="text-align: center; margin-top: 30px; font-size: 18px; color: #b0b8c1;">Jumlah server yang puas dengan kerja kami</p>
 </section>
 
-<section>
-
-    <h2 class="title">Portfolio</h2>
-
+<!-- Section Portfolio -->
+<section class="reveal">
+    <h2 class="title">Portfolio & Case Study</h2>
     <div class="portfolio">
-
-        <div class="project">
-            <h3>Roleplay Server</h3>
-            <p>Custom inventory, banking, business, vehicle system.</p>
+        <div class="project reveal">
+            <h3>💼 Roleplay Server</h3>
+            <p>Server RP dengan custom inventory, banking system, business management, dan vehicle system yang lengkap.</p>
         </div>
 
-        <div class="project">
-            <h3>Freeroam Server</h3>
-            <p>Advanced event system dan ranking.</p>
+        <div class="project reveal">
+            <h3>🎯 Freeroam Server</h3>
+            <p>Server freeroam dengan advanced event system, leaderboard dinamis, dan ranking system yang interaktif.</p>
         </div>
 
-        <div class="project">
-            <h3>Faction System</h3>
-            <p>Police, EMS, Government, Mafia system.</p>
+        <div class="project reveal">
+            <h3>👮 Faction System</h3>
+            <p>Sistem faction profesional dengan Police, EMS, Government, dan Mafia dengan fitur lengkap dan realistis.</p>
         </div>
-
     </div>
-
 </section>
 
-<section id="contact">
-
-    <h2 class="title">Kontak</h2>
-
-    <center>
-
-        <p>Discord : rizkydev</p>
-        <br>
-
-        <p>WhatsApp : 08xxxxxxxxxx</p>
-        <br>
-
-        <p>Email : rizky@example.com</p>
-
-    </center>
-
+<!-- Section Kontak -->
+<section id="contact" class="reveal">
+    <h2 class="title">Hubungi Kami</h2>
+    <div style="margin-top: 50px;">
+        <p>📱 Discord: <strong>@kytods</strong></p>
+        <p>📲 WhatsApp: <strong>Coming Soon</strong></p>
+        <p>📧 Email: <strong>Coming Soon</strong></p>
+    </div>
 </section>
 
+<!-- Footer -->
 <footer>
-    © 2026 Rizky Developer SA:MP
+    © 2026 KyTod Developer SA:MP | All Rights Reserved | Developed with ❤️
 </footer>
 
 <script>
-
-let counter = document.getElementById("projectCounter");
-let value = 0;
-
-let interval = setInterval(() => {
-
-    value++;
-
-    counter.innerHTML = value;
-
-    if(value >= 150)
-    {
-        clearInterval(interval);
+// ==================== Buat Bintang Animasi ====================
+function createStars() {
+    const container = document.getElementById('starsContainer');
+    const starCount = 100;
+    
+    for (let i = 0; i < starCount; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.animationDuration = (Math.random() * 2 + 1) + 's';
+        star.style.animationDelay = Math.random() * 2 + 's';
+        container.appendChild(star);
     }
+}
 
-},20);
-
-document.querySelectorAll('.card').forEach(card => {
-
-    card.addEventListener('mouseenter',() => {
-
-        card.style.boxShadow =
-        '0 0 25px #58a6ff';
-
+// ==================== Parallax Effect pada Scroll ====================
+function parallaxEffect() {
+    const scrolled = window.pageYOffset;
+    const elements = document.querySelectorAll('.floatingElement');
+    
+    elements.forEach((element, index) => {
+        const speed = 0.5 + (index * 0.1);
+        element.style.transform = `translateY(${scrolled * speed}px)`;
     });
+}
 
-    card.addEventListener('mouseleave',() => {
-
-        card.style.boxShadow =
-        'none';
-
+// ==================== Scroll Reveal Animation ====================
+function revealOnScroll() {
+    const reveals = document.querySelectorAll('.reveal');
+    
+    reveals.forEach(element => {
+        const windowHeight = window.innerHeight;
+        const elementTop = element.getBoundingClientRect().top;
+        const elementVisible = 150;
+        
+        if (elementTop < windowHeight - elementVisible) {
+            element.classList.add('active');
+        }
     });
+}
 
+// ==================== Counter Animation ====================
+function animateCounter() {
+    const counter = document.getElementById("projectCounter");
+    let value = 0;
+    const targetValue = 5;
+    
+    const interval = setInterval(() => {
+        value += Math.ceil(targetValue / 50);
+        
+        if (value >= targetValue) {
+            value = targetValue;
+            clearInterval(interval);
+        }
+        
+        counter.innerHTML = value;
+    }, 30);
+}
+
+// ==================== Card Glow Effect on Hover ====================
+document.querySelectorAll('.card, .project').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        
+        const glow = document.createElement('div');
+        glow.style.position = 'absolute';
+        glow.style.left = x + 'px';
+        glow.style.top = y + 'px';
+        glow.style.width = '20px';
+        glow.style.height = '20px';
+        glow.style.background = 'radial-gradient(circle, rgba(0, 212, 255, 0.4), transparent)';
+        glow.style.borderRadius = '50%';
+        glow.style.pointerEvents = 'none';
+        glow.style.animation = 'float 1s ease-out forwards';
+        
+        card.style.position = 'relative';
+        card.appendChild(glow);
+        
+        setTimeout(() => glow.remove(), 1000);
+    });
+    
+    card.addEventListener('mouseenter', () => {
+        card.style.boxShadow = '0 20px 50px rgba(0, 212, 255, 0.3)';
+    });
+    
+    card.addEventListener('mouseleave', () => {
+        card.style.boxShadow = 'none';
+    });
 });
+
+// ==================== Smooth Scroll Behavior ====================
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        const targetElement = document.querySelector(targetId);
+        
+        if (targetElement) {
+            targetElement.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+    });
+});
+
+// ==================== Mouse Cursor Glow Effect ====================
+document.addEventListener('mousemove', (e) => {
+    const cursor = document.createElement('div');
+    cursor.style.position = 'fixed';
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+    cursor.style.width = '10px';
+    cursor.style.height = '10px';
+    cursor.style.background = 'radial-gradient(circle, rgba(0, 212, 255, 0.5), transparent)';
+    cursor.style.borderRadius = '50%';
+    cursor.style.pointerEvents = 'none';
+    cursor.style.zIndex = '9999';
+    cursor.style.animation = 'fadeOut 1s ease-out forwards';
+    
+    document.body.appendChild(cursor);
+    
+    setTimeout(() => cursor.remove(), 1000);
+});
+
+// ==================== Initialize ====================
+window.addEventListener('load', () => {
+    createStars();
+    animateCounter();
+});
+
+window.addEventListener('scroll', () => {
+    parallaxEffect();
+    revealOnScroll();
+});
+
+// Initial reveal check
+revealOnScroll();
 
 </script>
 
